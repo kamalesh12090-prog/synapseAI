@@ -1,0 +1,232 @@
+.features {
+  padding: var(--sp-24) 0;
+  position: relative;
+}
+
+/* Section header */
+.section-header {
+  text-align: center;
+  margin-bottom: var(--sp-12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  letter-spacing: -0.03em;
+}
+
+.section-sub {
+  color: var(--clr-text-muted);
+  max-width: 480px;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* ======================================
+   BENTO GRID — Desktop
+   ====================================== */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto;
+  gap: var(--sp-4);
+}
+
+/* Size variants */
+.bento-card--large { grid-column: span 2; }
+.bento-card--small { grid-column: span 1; }
+
+/* Bento card */
+.bento-card {
+  position: relative;
+  padding: var(--sp-6);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--clr-border-soft);
+  background: var(--clr-surface);
+  overflow: hidden;
+  cursor: default;
+  transition:
+    border-color var(--ease-micro),
+    transform var(--ease-micro),
+    box-shadow var(--ease-micro);
+  outline: none;
+}
+
+.bento-card__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 30%, var(--accent, #6C47FF) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity var(--ease-micro);
+  pointer-events: none;
+}
+
+.bento-card--active {
+  border-color: var(--accent, var(--clr-primary));
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+}
+
+.bento-card--active .bento-card__glow {
+  opacity: 0.06;
+}
+
+.bento-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.bento-card__icon {
+  width: 42px; height: 42px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--clr-border-soft);
+  flex-shrink: 0;
+  transition: background var(--ease-micro);
+}
+.bento-card--active .bento-card__icon {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.bento-card__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: var(--sp-2);
+  color: var(--clr-text);
+}
+
+.bento-card__desc {
+  font-size: 0.875rem;
+  color: var(--clr-text-muted);
+  line-height: 1.65;
+}
+
+.bento-card__indicator {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--ease-layout);
+}
+.bento-card--active .bento-card__indicator {
+  transform: scaleX(1);
+}
+
+/* ======================================
+   ACCORDION — Mobile (zero external deps)
+   Written from scratch with CSS transitions
+   ====================================== */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.accordion-item {
+  border: 1px solid var(--clr-border-soft);
+  border-radius: var(--radius-md);
+  background: var(--clr-surface);
+  overflow: hidden;
+  transition: border-color var(--ease-micro);
+}
+
+.accordion-item--open {
+  border-color: var(--accent, var(--clr-primary));
+}
+
+/* Trigger button */
+.accordion-item__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  text-align: left;
+  color: var(--clr-text);
+  transition: background var(--ease-micro);
+}
+
+.accordion-item__trigger:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+.accordion-item__icon {
+  width: 36px; height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--clr-border-soft);
+  flex-shrink: 0;
+  transition: background var(--ease-micro);
+}
+
+.accordion-item--open .accordion-item__icon {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.accordion-item__title {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.accordion-item__chevron {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Panel — uses CSS Grid trick for smooth height animation */
+.accordion-item__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--ease-layout);
+  overflow: hidden;
+}
+
+.accordion-item__panel:not([hidden]) {
+  grid-template-rows: 1fr;
+}
+
+/* Override hidden to allow animation */
+.accordion-item__panel[hidden] {
+  display: grid;
+  visibility: hidden;
+}
+
+.accordion-item__body {
+  overflow: hidden;
+  padding: 0 var(--sp-5) var(--sp-5) var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding-left: calc(var(--sp-5) + 36px + var(--sp-3));
+}
+
+.accordion-item__body p {
+  font-size: 0.875rem;
+  color: var(--clr-text-muted);
+  line-height: 1.7;
+}
+
+/* ======================================
+   Responsive
+   ====================================== */
+@media (max-width: 1024px) {
+  .bento-grid { grid-template-columns: repeat(2, 1fr); }
+  .bento-card--large { grid-column: span 2; }
+  .bento-card--small { grid-column: span 1; }
+}
